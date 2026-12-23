@@ -10,7 +10,19 @@ import { fileURLToPath } from "node:url";
 
 const SOURCE = "https://duckduckgo.com/bang.js";
 
-const PRIMARY_OVERRIDES = new Set(["maps", "bing", "reddit", "define", "devdocs", "ecosia"]);
+const PRIMARY_OVERRIDES = new Set(["maps", "bing", "reddit", "define", "devdocs", "ecosia", "ytm"]);
+const PLAY_MUSIC_TAGS = ["gpm", "gpmusic", "playmusic"];
+
+const BROKEN_URLS = new Set([
+  "https://iplookup.theel0ja.info/?host={{{s}}}",
+  "https://www.abbuc.de/component/search/?searchword={{{s}}}",
+  "https://www.cduniverse.com/sresult.asp?HT_Search_Info={{{s}}}",
+  "https://www.engadget.com/search/?q={{{s}}}",
+  "https://www.engadget.com/search/?search-terms={{{s}}}",
+  "https://www.kali.org/?s={{{s}}}",
+  "https://www.rtve.es/buscador/?q={{{s}}}",
+  "https://www.sierratradingpost.com/s~{{{s}}}",
+]);
 
 const isDuckDuckGo = (domain: string) => {
   const d = domain.trim().toLowerCase();
@@ -22,10 +34,12 @@ const isDuckDuckGo = (domain: string) => {
     (d.endsWith(".onion") && d.startsWith("duckduckgo"))
   );
 };
+
 const URL_OVERRIDES: Record<string, { d: string; u: string }> = {
   startpage: { d: "www.startpage.com", u: "https://www.startpage.com/sp/search?query={{{s}}}" },
   yandex: { d: "yandex.com", u: "https://yandex.com/search/?text={{{s}}}" },
   gm: { d: "google.com", u: "https://google.com/maps?q={{{s}}}" },
+  gutschein: { d: "www.gutscheine.de", u: "https://www.gutscheine.de/search?term={{{s}}}" },
 };
 
 interface RawBang {
@@ -63,6 +77,8 @@ const cleaned = raw.map((b): RawBang => {
 // PRIMARY_OVERRIDES pick) becomes `t`; the rest become sorted `a` aliases.
 const byUrl = new Map<string, RawBang[]>();
 for (const b of cleaned) {
+  if (BROKEN_URLS.has(b.u) || PLAY_MUSIC_TAGS.includes(b.t)) continue;
+
   const group = byUrl.get(b.u);
   if (group) group.push(b);
   else byUrl.set(b.u, [b]);
@@ -77,10 +93,9 @@ const merged = [...byUrl.values()]
       b.r > best.r || (b.r === best.r && b.t < best.t) ? b : best,
     );
 
-    const aliases = group
-      .filter((b) => b.t !== primary.t)
-      .map((b) => b.t)
-      .sort();
+    const aliases = group.filter((b) => b.t !== primary.t).map((b) => b.t);
+    if (primary.t === "ytm") aliases.push(...PLAY_MUSIC_TAGS);
+    aliases.sort();
 
     return aliases.length ? { ...primary, a: aliases } : primary;
   })
