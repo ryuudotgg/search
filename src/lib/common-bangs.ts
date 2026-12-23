@@ -65,7 +65,7 @@ export const commonBangs: Bang[] = [
   { n: "TheMovieDB.org", d: "www.themoviedb.org", u: "https://www.themoviedb.org/search?query={{{s}}}", t: "tmdb", a: ["themoviedb"] },
   { n: "Rotten Tomatoes", d: "www.rottentomatoes.com", u: "https://www.rottentomatoes.com/search/?search={{{s}}}", t: "rt", a: ["rottentomato","rottentomatoes"] },
   { n: "genius.com", d: "genius.com", u: "https://genius.com/search?q={{{s}}}", t: "genius", a: ["gen","rap"] },
-  { n: "Youtube Music", d: "music.youtube.com", u: "https://music.youtube.com/search?q={{{s}}}", t: "ytm", a: ["myt","ytmu","ytmusic"] },
+  { n: "Youtube Music", d: "music.youtube.com", u: "https://music.youtube.com/search?q={{{s}}}", t: "ytm", a: ["gpm","gpmusic","myt","playmusic","ytmu","ytmusic"] },
   { n: "letterboxd", d: "letterboxd.com", u: "https://letterboxd.com/search/{{{s}}}/", t: "lb" },
   { n: "AniList", d: "anilist.co", u: "https://anilist.co/search/anime?search={{{s}}}", t: "al" },
   { n: "My Anime List", d: "myanimelist.net", u: "https://myanimelist.net/anime.php?q={{{s}}}", t: "mal", a: ["malist","myanimelist"] },
