@@ -39,7 +39,6 @@ const isDuckDuckGo = (domain: string) => {
 };
 
 const DIEC = { d: "dlc.iec.cat", u: "https://dlc.iec.cat/Results?DecEntradaText={{{s}}}" };
-const GITLAB = { d: "gitlab.com", u: "https://gitlab.com/explore/projects?name={{{s}}}" };
 
 const URL_OVERRIDES: Record<string, { d: string; u: string }> = {
   startpage: { d: "www.startpage.com", u: "https://www.startpage.com/sp/search?query={{{s}}}" },
@@ -52,8 +51,7 @@ const URL_OVERRIDES: Record<string, { d: string; u: string }> = {
   diec: DIEC,
   dlcat: DIEC,
   iec: DIEC,
-  gitlab: GITLAB,
-  glab: GITLAB,
+  gitlab: { d: "gitlab.com", u: "https://gitlab.com/explore/projects?name={{{s}}}" },
 };
 
 interface RawBang {

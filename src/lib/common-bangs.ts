@@ -53,7 +53,7 @@ export const commonBangs: Bang[] = [
   { n: "Arch User Repository", d: "aur.archlinux.org", u: "https://aur.archlinux.org/packages/?K={{{s}}}", t: "aur", a: ["au"] },
   { n: "NixOS Packages", d: "nixos.org", u: "https://nixos.org/nixos/packages.html?query={{{s}}}", t: "nixpkgs", a: ["nixpkg"] },
   { n: "Hacker News", d: "hn.algolia.com", u: "https://hn.algolia.com/?q={{{s}}}", t: "hn" },
-  { n: "GitLab", d: "gitlab.com", u: "https://gitlab.com/explore/projects?name={{{s}}}", t: "gitlab", a: ["glab"] },
+  { n: "GitLab", d: "gitlab.com", u: "https://gitlab.com/explore/projects?name={{{s}}}", t: "gitlab" },
   { n: "Codepen", d: "codepen.io", u: "https://codepen.io/search/pens?q={{{s}}}&limit=all&type=type-pens", t: "codepen" },
   { n: "regex101", d: "regex101.com", u: "https://regex101.com/?regex={{{s}}}", t: "regex101" },
   { n: "YouTube", d: "www.youtube.com", u: "https://www.youtube.com/results?search_query={{{s}}}", t: "yt", a: ["ty","watch","you","youtube","υτ"] },
