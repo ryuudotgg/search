@@ -14,7 +14,10 @@ const PRIMARY_OVERRIDES = new Set(["maps", "bing", "reddit", "define", "devdocs"
 const PLAY_MUSIC_TAGS = ["gpm", "gpmusic", "playmusic"];
 
 const BROKEN_URLS = new Set([
+  "https://awesomecow.com/index.php?ieska={{{s}}}",
   "https://iplookup.theel0ja.info/?host={{{s}}}",
+  "https://shopping.kelkoo.co.uk/ss-{{{s}}}.html",
+  "https://shopping.kelkoo.se/ss-{{{s}}}.html",
   "https://www.abbuc.de/component/search/?searchword={{{s}}}",
   "https://www.cduniverse.com/sresult.asp?HT_Search_Info={{{s}}}",
   "https://www.engadget.com/search/?q={{{s}}}",
@@ -35,11 +38,22 @@ const isDuckDuckGo = (domain: string) => {
   );
 };
 
+const DIEC = { d: "dlc.iec.cat", u: "https://dlc.iec.cat/Results?DecEntradaText={{{s}}}" };
+const GITLAB = { d: "gitlab.com", u: "https://gitlab.com/explore/projects?name={{{s}}}" };
+
 const URL_OVERRIDES: Record<string, { d: string; u: string }> = {
   startpage: { d: "www.startpage.com", u: "https://www.startpage.com/sp/search?query={{{s}}}" },
   yandex: { d: "yandex.com", u: "https://yandex.com/search/?text={{{s}}}" },
   gm: { d: "google.com", u: "https://google.com/maps?q={{{s}}}" },
   gutschein: { d: "www.gutscheine.de", u: "https://www.gutscheine.de/search?term={{{s}}}" },
+  corriere: { d: "www.corriere.it", u: "https://www.corriere.it/ricerca/?q={{{s}}}" },
+  siec: { d: "sinonims.iec.cat", u: "https://sinonims.iec.cat/cerca-general/?wdt_var2={{{s}}}" },
+  cat: DIEC,
+  diec: DIEC,
+  dlcat: DIEC,
+  iec: DIEC,
+  gitlab: GITLAB,
+  glab: GITLAB,
 };
 
 interface RawBang {
